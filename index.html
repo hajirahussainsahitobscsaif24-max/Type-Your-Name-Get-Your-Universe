@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type Your Name, Get Your Universe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Type Your Name, Get Your Universe</h1>
+
+    <nav id="main-navigation">
+      <button type="button" id="home-nav">Home</button>
+      <button type="button" id="explore-nav">Explore Planets</button>
+      <button type="button" id="space-explorer-nav">Space Explorer</button>
+      <button type="button" id="gallery-nav">Universe Gallery</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Home Screen -->
+    <section id="home-screen">
+
+      <div class="hero-section">
+        <p class="hero-label">✦ YOUR PERSONAL UNIVERSE ✦</p>
+
+        <h2>Discover a Universe Made for You</h2>
+
+        <p class="hero-description">
+          Every name has a universe. Enter your name and watch
+          your own galaxy come to life.
+        </p>
+      </div>
+
+      <form id="name-form">
+
+        <input
+          id="name-input"
+          type="text"
+          placeholder="Enter your name"
+          maxlength="30"
+          required
+          autocomplete="off"
+        >
+
+        <button type="submit">Generate</button>
+
+        <button type="button" id="save-universe">
+          Save Universe
+        </button>
+
+        <button type="button" id="download-universe">
+          Download PNG
+        </button>
+
+      </form>
+
+      <canvas id="universe" width="600" height="600"></canvas>
+
+      <div id="planet-info" class="planet-info" hidden>
+        <button id="close-planet-info">×</button>
+
+        <h2 id="planet-name">Planet Name</h2>
+
+        <p id="planet-size"></p>
+        <p id="planet-color"></p>
+        <p id="planet-distance"></p>
+        <p id="planet-moons"></p>
+      </div>
+
+      <div id="zoom-controls">
+        <button id="zoom-in">+</button>
+        <button id="zoom-out">−</button>
+        <button id="zoom-reset">Reset Zoom</button>
+      </div>
+
+
+      <!-- NASA Space Discovery Section -->
+      <section id="nasa-section">
+
+        <div class="nasa-heading">
+          <p class="hero-label">✦ EXPLORE THE REAL UNIVERSE ✦</p>
+
+          <h2>Space Discovery of the Day</h2>
+
+          <p>
+            Discover a real picture of our amazing universe,
+            provided by NASA.
+          </p>
+        </div>
+
+        <div id="nasa-content">
+
+          <p id="nasa-loading">
+            Loading today's space discovery...
+          </p>
+
+          <div id="nasa-error" hidden>
+            <p>Unable to load today's space discovery.</p>
+            <button type="button" id="nasa-retry">
+              Try Again
+            </button>
+          </div>
+
+          <div id="nasa-result" hidden>
+
+            <h3 id="nasa-title"></h3>
+
+            <p id="nasa-date"></p>
+
+            <div id="nasa-media"></div>
+
+            <p id="nasa-explanation"></p>
+
+            <a
+              id="nasa-original-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Original NASA Content
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- Explore Planets Screen -->
+    <section id="explore-screen" hidden>
+
+      <div class="explore-hero">
+        <p class="hero-label">✦ YOUR GALAXY AWAITS ✦</p>
+
+        <h2>Explore Your Planets</h2>
+
+        <p>
+          Discover the unique worlds created from your name.
+          Select any planet to learn more about it.
+        </p>
+      </div>
+
+      <div id="planet-cards-container"></div>
+
+      <button type="button" id="back-to-home">
+        Back to Universe
+      </button>
+
+    </section>
+
+
+    <!-- NASA Space Explorer Screen -->
+    <section id="space-explorer-screen" hidden>
+
+      <div class="space-explorer-heading">
+
+        <p class="hero-label">✦ EXPLORE THE REAL UNIVERSE ✦</p>
+
+        <h2>NASA Space Image Explorer</h2>
+
+        <p>
+          Search for real photographs of galaxies, planets,
+          nebulae, stars and other amazing objects in space.
+        </p>
+
+      </div>
+
+      <!-- Search Form -->
+      <form id="space-search-form">
+
+        <input
+          type="text"
+          id="space-search-input"
+          placeholder="Search galaxies, planets, nebulae..."
+          maxlength="100"
+          required
+          autocomplete="off"
+        >
+
+        <button type="submit" id="space-search-button">
+          Search Space
+        </button>
+
+      </form>
+
+      <!-- Search Suggestions -->
+      <div id="space-search-suggestions">
+
+        <p>Try searching:</p>
+
+        <button type="button" class="space-suggestion" data-query="galaxies">
+          Galaxies
+        </button>
+
+        <button type="button" class="space-suggestion" data-query="nebulae">
+          Nebulae
+        </button>
+
+        <button type="button" class="space-suggestion" data-query="black holes">
+          Black Holes
+        </button>
+
+        <button type="button" class="space-suggestion" data-query="planets">
+          Planets
+        </button>
+
+        <button type="button" class="space-suggestion" data-query="stars">
+          Stars
+        </button>
+
+      </div>
+
+      <!-- Search Status -->
+      <p id="space-search-loading" hidden>
+        Searching NASA's image collection...
+      </p>
+
+      <p id="space-search-error" hidden>
+        Unable to load images. Please try again.
+      </p>
+
+      <p id="space-search-empty" hidden>
+        No images found. Try another search.
+      </p>
+
+      <!-- NASA Search Results -->
+      <div id="space-image-results"></div>
+
+      <!-- Load More Button -->
+      <button
+        type="button"
+        id="space-load-more"
+        hidden
+      >
+        Load More Images
+      </button>
+
+      <button type="button" id="back-from-space-explorer">
+        Back to Home
+      </button>
+
+    </section>
+
+
+    <!-- Universe Gallery Screen -->
+    <section id="gallery-screen" hidden>
+
+      <div class="gallery-hero">
+
+        <p class="hero-label">✦ YOUR SAVED GALAXIES ✦</p>
+
+        <h2>My Universe Gallery</h2>
+
+        <p>
+          Revisit the universes you have created.
+          Your saved worlds are waiting for you.
+        </p>
+
+      </div>
+
+      <section id="universe-gallery">
+
+        <div id="saved-universes"></div>
+
+      </section>
+
+      <button type="button" id="back-from-gallery">
+        Back to Home
+      </button>
+
+    </section>
+
+  </main>
+
+  <script src="hash.js"></script>
+  <script src="draw.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
